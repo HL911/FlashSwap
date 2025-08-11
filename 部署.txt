@@ -1,0 +1,37 @@
+"0x42Fee1219748f7A5411e6C13d822D2d935D9c4A1" "0x127Abc00C9Fef19a9690f890711670695324c489"
+
+
+# 设置环境变量
+
+
+# 运行部署脚本
+forge script script/DeployArbitrageSetup.s.sol:DeployArbitrageSetup --rpc-url https://sepolia.infura.io/v3/3dbfb8be9fbd4be19fec5cae43e6a8a7 --broadcast --verify 
+forge script script/DeployFlashSwapArbitrage.s.sol:DeployFlashSwapArbitrage --rpc-url https://sepolia.infura.io/v3/3dbfb8be9fbd4be19fec5cae43e6a8a7 --broadcast --verify 
+forge script script/TestFlashSwapArbitrage.s.sol:TestFlashSwapArbitrage --rpc-url https://sepolia.infura.io/v3/3dbfb8be9fbd4be19fec5cae43e6a8a7 --broadcast --verify 
+
+
+forge create script/SetupLiquidity.s.sol:SetupLiquidity --private-key= --rpc-url https://eth-sepolia.public.blastapi.io  --broadcast --verify 
+forge create /Users/huliang/Desktop/my/foundry_program/meme_factory/src/uniswap-v2-core/UniswapV2Factory.sol:UniswapV2Factory --rpc-url https://eth-sepolia.public.blastapi.io --account denglian --broadcast --verify --constructor-args "0x4B02cF9c2B8a8eddE9c21670E1C75Ab2bEaa7816"
+
+
+forge test --match-contract FlashSwapArbitrageTest --fork-url https://sepolia.infura.io/v3/3dbfb8be9fbd4be19fec5cae43e6a8a7 -vv 
+
+
+
+
+
+# 验证
+forge verify-contract 0x768e95b13ba58b048bb0fdae3de8b6511ffae5e5 src/WETH.sol:WETH9 --chain sepolia --watch 
+
+forge verify-contract 0x0dccab1e6deee92a1f2f8273f00c9da11caa3283 src/MyErc20.sol:MyErc20 --chain sepolia --constructor-args $(cast abi-encode "constructor(string,string)" "Token A" "TKA") --watch 
+
+forge verify-contract 0x45b9a1f05dae8b03558175cd6b1221cc90a61bc1 src/uniswap-v2-core/UniswapV2Factory.sol:UniswapV2Factory --chain sepolia --constructor-args $(cast abi-encode "constructor(address)" "0x4b02cf9c2b8a8edde9c21670e1c75ab2beaa7816") --watch 
+
+
+WETH: 0x768e95b13ba58b048bb0fdae3de8b6511ffae5e5
+TokenA (TKA): 0x0dccab1e6deee92a1f2f8273f00c9da11caa3283
+TokenB (TKB): 0x0e6dc103d617d5995de3c92dd02e5e0218ac2aaa
+FactoryA: 0x45b9a1f05dae8b03558175cd6b1221cc90a61bc1
+RouterA: 0x03cd51657d0a2126462ebcdfb5c634a3fb5cb9ee
+FactoryB: 0xd390e8b525c613dcd8cfdd6cb1ef7be89430eddf
+RouterB: 0x9352ea363575f894357c2e79aad689649b15c446

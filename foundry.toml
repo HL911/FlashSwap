@@ -1,0 +1,31 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+
+# 编译器配置
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+# Gas配置
+gas_limit = 30000000
+gas_price = 20000000000  # 20 gwei
+gas_multiplier = 120     # 增加20%的gas价格
+
+# 交易配置
+timeout = 300            # 5分钟超时
+retries = 3             # 重试3次
+delay = 5               # 重试间隔5秒
+
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/"
+]
+
+# RPC配置
+[rpc_endpoints]
+sepolia = "https://sepolia.infura.io/v3/${INFURA_API_KEY}"
+mainnet = "https://mainnet.infura.io/v3/${INFURA_API_KEY}"
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
